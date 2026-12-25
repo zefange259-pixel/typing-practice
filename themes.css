@@ -48,3 +48,10 @@ body { background:radial-gradient(ellipse at 50% 0, color-mix(in srgb,var(--acce
   .history-button svg { display:none; }
   .brand-en { display:none; }
 }
+
+.sound-toggle[aria-pressed="true"] { color:var(--accent); }
+.sound-toggle .sound-muted, .sound-toggle[aria-pressed="false"] .sound-waves { display:none; }
+.sound-toggle[aria-pressed="false"] .sound-muted { display:initial; }
+@media (max-width:420px) {
+  .sound-toggle span { display:none; }
+}

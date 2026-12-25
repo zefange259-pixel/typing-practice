@@ -297,6 +297,7 @@ function accept(letter) {
     return;
   }
   startOrResume();
+  window.keyformSound?.play(letter);
   const index = state.typed.length;
   const correct = letter === state.text[index];
   state.attempts += 1;
@@ -317,6 +318,7 @@ function erase() {
     finish();
     return;
   }
+  window.keyformSound?.play("Backspace");
   const index = state.typed.length;
   if (state.typed.pop()) state.matched -= 1;
   state.characters[index - 1].classList.remove("correct", "wrong");

@@ -91,6 +91,7 @@ function type(letter) {
   }
   const current = game.nodes[game.typed.length];
   if (!current || game.typed.length >= 1200) return;
+  window.keyformSound?.play(letter);
   if (letter !== game.text[game.typed.length]) {
     game.mistakes += 1;
     current.classList.add("wrong");
