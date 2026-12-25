@@ -21,3 +21,9 @@ python -m http.server 8000
 ```
 
 然后打开 `http://localhost:8000`。可使用 GitHub Pages 的 `main` 分支根目录托管。
+
+## 30 秒竞速
+
+打开「竞速」并填写公开昵称。网站用同一篇英文作为赛题，按完整正确单词数排名。分数相同时先比较准确率，再按取得该成绩的时间排序。排行榜按页展示，每个浏览器标识只保留最佳成绩，无需注册。
+
+排行榜 API 的源文件位于 `server/index.mjs`，使用 Cloudflare Worker 和 D1，数据库结构在 `server/drizzle/`。部署 API 时绑定 `DB`，并在 `race.html` 的 `data-race-api` 中填写服务地址。迁移域名时，在 API 的允许来源里配置实际的站点域名。

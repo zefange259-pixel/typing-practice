@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN" data-race-api="https://keyform-typing-race.alkalichime2048.chatgpt.site">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="手感 Keyform 30 秒盲打竞速和全站排行榜。">
+  <title>30 秒竞速 · 手感 Keyform</title>
+  <script src="theme.js"></script>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="themes.css">
+  <script src="race.js" defer></script>
+</head>
+<body>
+  <header class="masthead"><div class="masthead-inner">
+    <a class="brand" href="./"><span class="brand-icon"><img src="assets/mark.svg" alt="" width="27" height="27"></span><span>手感 <span class="brand-en">KEYFORM</span></span></a>
+    <div class="header-tools">
+      <a class="quiet race-nav" href="./">常规练习</a>
+      <select id="theme" class="theme-select" aria-label="界面配色"><option value="forest">森林</option><option value="ocean">深海</option><option value="dusk">暮紫</option><option value="paper">暖纸</option></select>
+    </div>
+  </div></header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="eyebrow"><span></span><span>TIMED RACE</span></div>
+      <h1 id="title">30 秒竞速</h1>
+      <p>所有人使用同一段英文。按 30 秒内完成的正确单词数排名，同分比较准确率。</p>
+    </section>
+    <section class="practice" aria-label="竞速练习">
+      <form class="race-form" id="race-form">
+        <label for="nickname">排行榜昵称<input id="nickname" name="nickname" maxlength="20" required autocomplete="nickname" placeholder="输入公开昵称"></label>
+        <button class="primary" id="start" type="submit">开始竞速</button>
+        <button class="quiet" id="retry" type="button" hidden>重试提交</button>
+      </form>
+      <div class="metrics">
+        <div class="metric time-metric"><span class="metric-label">剩余时间</span><strong id="time">30</strong><span class="metric-unit">秒</span></div>
+        <div class="metric"><span class="metric-label">正确单词</span><strong id="words">0</strong><span class="metric-unit">词</span></div>
+        <div class="metric"><span class="metric-label">准确率</span><strong id="accuracy">—</strong><span class="metric-unit">%</span></div>
+        <span class="status" id="status">等待开始</span>
+      </div>
+      <div class="progress" id="progress" role="progressbar" aria-label="竞速进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div>
+      <div class="typing-area">
+        <div class="passage-viewport" id="race-viewport"><div id="passage" class="passage">输入昵称后点击开始。</div></div>
+        <input id="race-input" class="typing-input" type="text" aria-label="竞速输入" aria-describedby="race-message" inputmode="text" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" disabled>
+      </div>
+      <p class="race-message" id="race-message" role="status">竞速开始后连续计时。请将输入法切换到英文。</p>
+    </section>
+    <section class="race-table" aria-labelledby="board-title">
+      <h2 id="board-title">全站排行榜</h2>
+      <p id="board-status" role="status">正在加载排行榜…</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">名次</th><th scope="col">昵称</th><th scope="col">单词数</th><th scope="col">准确率</th></tr></thead><tbody id="board-body"></tbody></table></div>
+      <div class="board-pages"><button type="button" class="quiet" id="previous" disabled>上一页</button><span id="page"></span><button type="button" class="quiet" id="next" disabled>下一页</button></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>KEYFORM</span><span>排行榜展示昵称和最佳成绩</span></footer>
+</body>
+</html>

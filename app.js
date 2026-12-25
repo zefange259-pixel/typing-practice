@@ -327,7 +327,7 @@ function erase() {
 const validLetter = (text) => typeof text === "string" && /^[\x20-\x7E]$/.test(text);
 
 document.addEventListener("keydown", (event) => {
-  if (view.history.open || event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
+  if (view.history.open || event.target.closest("select") || event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
   if (event.key === "Escape" && state.status === "running") {
     event.preventDefault();
     pause();
