@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141915">
+  <meta name="description" content="在浏览器里练习盲打，熟悉手位，查看实时速度和准确率。">
+  <title>手感 Keyform · 盲打练习</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="./" aria-label="手感，返回练习首页">
+        <span class="brand-icon"><img src="assets/mark.svg" alt="" width="27" height="27"></span>
+        <span>手感 <span class="brand-en">KEYFORM</span></span>
+      </a>
+      <button type="button" class="quiet history-button" id="history-open">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19h16M7 15v-4m5 4V5m5 10V8"/></svg>
+        练习记录
+      </button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="eyebrow"><span></span><span>TOUCH TYPING</span></div>
+      <h1 id="title">盲打练习</h1>
+      <p>把目光留在屏幕上，跟着提示找到下一个键。</p>
+    </section>
+
+    <section class="practice" aria-label="盲打练习区">
+      <div class="toolbar">
+        <div class="segments" aria-label="练习类型">
+          <button class="segment" type="button" data-mode="home" aria-pressed="true">手位</button>
+          <button class="segment" type="button" data-mode="words" aria-pressed="false">英文</button>
+          <button class="segment" type="button" data-mode="symbols" aria-pressed="false">标点</button>
+        </div>
+        <div class="segments durations" aria-label="练习时长">
+          <button class="segment" type="button" data-seconds="15" aria-pressed="false">15 秒</button>
+          <button class="segment" type="button" data-seconds="30" aria-pressed="true">30 秒</button>
+          <button class="segment" type="button" data-seconds="60" aria-pressed="false">60 秒</button>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric time-metric"><span class="metric-label">剩余时间</span><strong id="time">30</strong><span class="metric-unit">秒</span></div>
+        <div class="metric"><span class="metric-label">速度</span><strong id="wpm">0</strong><span class="metric-unit">WPM</span></div>
+        <div class="metric"><span class="metric-label">准确率</span><strong id="accuracy">—</strong><span class="metric-unit">%</span></div>
+        <span id="status" class="status">等待输入</span>
+      </div>
+      <div class="progress" id="progress" role="progressbar" aria-label="练习进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div>
+      <div class="typing-area" id="typing-area">
+        <div class="passage-viewport" id="passage-viewport"><div id="passage" class="passage" aria-hidden="true"></div></div>
+        <input id="typing-input" class="typing-input" type="text" aria-label="盲打练习输入" aria-describedby="typing-help target-accessible" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span id="target-accessible" class="sr-only" aria-live="polite"></span>
+        <div class="finish-panel" id="finish-panel" hidden>
+          <span class="finish-title">本轮练习结束</span>
+          <span id="finish-summary"></span>
+          <button id="again" type="button" class="primary">再练一轮</button>
+        </div>
+      </div>
+      <div class="practice-footer">
+        <p id="typing-help"><span class="focus-dot"></span><span id="practice-hint">点击练习区或直接键入开始</span></p>
+        <div class="controls">
+          <button class="quiet" id="pause" type="button" hidden>暂停</button>
+          <button class="quiet restart" id="restart" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 5v5h5"/></svg>
+            重练
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="key-guide" aria-labelledby="key-guide-title">
+      <div class="keyboard-heading"><h2 id="key-guide-title">键位提示</h2><span id="finger-label"></span></div>
+      <div class="keyboard" id="keyboard" aria-hidden="true"></div>
+      <div class="key-legend">
+        <span><i class="legend-next"></i>下一个键</span><span><i class="legend-rest"></i>食指定位键</span>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>KEYFORM</span><span>成绩保存在当前浏览器</span></footer>
+
+  <dialog id="history">
+    <div class="dialog-heading"><h2>练习记录</h2><form method="dialog"><button class="quiet close-dialog" aria-label="关闭练习记录">×</button></form></div>
+    <p id="history-empty">完成一轮练习后，这里会显示速度和准确率。</p>
+    <div class="table-wrap" id="history-table" hidden>
+      <table><thead><tr><th scope="col">时间</th><th scope="col">模式</th><th scope="col">速度</th><th scope="col">准确率</th></tr></thead><tbody id="history-body"></tbody></table>
+    </div>
+  </dialog>
+</body>
+</html>
